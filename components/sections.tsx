@@ -48,7 +48,7 @@ export function Hero() {
           </p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={spring(0.6, 0.2, 0.9)}>
             <Link className="btn ed-hero-cta" href="/rates">
-              Check my rate card
+              Work with me
             </Link>
           </motion.div>
         </motion.div>
@@ -481,9 +481,9 @@ export function RateCardSection({ full = false }: { full?: boolean }) {
         <TitleBlock title="Rate Card" suffix="Open for commission" copy="AI and motion video for brands, creators and Web3 projects. Every project is scoped together — send me a DM on X and let's talk." as={full ? "h1" : "h2"} />
         <p className="ed-rate-status"><span aria-hidden className="ed-rate-dot" /> Open · DM on X @tirtavex</p>
         <motion.div className="ed-rate-flex" {...presets.fadeUp40}>
-          <p className="ed-kicker">Starting at</p>
-          <p className="ed-rate-price">$50</p>
-          <p className="ed-rate-sub">Final price depends on scope — discussed in DM.</p>
+          <p className="ed-kicker">Pricing</p>
+          <p className="ed-rate-price">DM on X</p>
+          <p className="ed-rate-sub">Every project is scoped together — price discussed in DM.</p>
           <a className="btn ed-rate-cta" href={xHref} target="_blank" rel="noopener noreferrer">
             DM @tirtavex on X
           </a>
