@@ -394,11 +394,16 @@ export function StatsSection({ full = false }: { full?: boolean }) {
   }, []);
 
   const platforms = stats.platforms.filter((row) => row.platform !== "overall");
+  const updatedDate = stats.updatedAt ? new Date(stats.updatedAt) : null;
+  const updatedLabel =
+    updatedDate && !Number.isNaN(updatedDate.getTime())
+      ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(updatedDate)
+      : "";
   return (
     <section className={full ? "ed-page ed-section" : "ed-section"} id="stats">
       <div className="ed-wrap">
         <TitleBlock title={settings.statsTitle || "Engagement"} suffix="By platform" copy={settings.statsLede} as={full ? "h1" : "h2"} />
-        <p className="ed-stats-updated">Updated 12 November 2026 · UTC</p>
+        {updatedLabel ? <p className="ed-stats-updated">Updated {updatedLabel} · UTC</p> : null}
         <div className="ed-platforms">
           {platforms.map((row) => {
             const profile = safeHttpUrl(row.url);
